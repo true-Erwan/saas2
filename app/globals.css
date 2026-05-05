@@ -1,0 +1,94 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --color-ink: #0A0B0E;
+  --color-slate: #15171A;
+  --color-prussian: #0D161F;
+  --color-parchment: #E6E1D6;
+  --color-ash: #9BA3AD;
+  --color-gold: #C5A059;
+  --color-blood: #782827;
+  --color-magic: #5B8FB9;
+  --color-border-dim: rgba(197, 160, 89, 0.2);
+
+  --font-heading: var(--font-cormorant), 'Playfair Display', serif;
+  --font-body: var(--font-lora), 'EB Garamond', serif;
+  --font-sans: var(--font-lato), 'Inter', sans-serif;
+}
+
+:root {
+  --background: #0A0B0E;
+  --foreground: #E6E1D6;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  /* Scrollbar custom-styled. Black track, thin dark grey thumb that turns gold on hover. */
+}
+
+body::-webkit-scrollbar {
+  width: 8px;
+}
+body::-webkit-scrollbar-track {
+  background: #0A0B0E;
+}
+body::-webkit-scrollbar-thumb {
+  background: #15171A;
+  border-radius: 4px;
+}
+body::-webkit-scrollbar-thumb:hover {
+  background: #C5A059;
+}
+
+/* Animations */
+.animate-slow-fluid {
+  transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition-duration: 500ms;
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: transparent;
+  border: 1px solid #C5A059;
+  color: #C5A059;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transition: all 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  font-family: var(--font-sans);
+  padding: 0.75rem 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 15px rgba(197, 160, 89, 0.6);
+  background-color: rgba(197, 160, 89, 0.05);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Forms & Inputs */
+.input-magic {
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid #9BA3AD;
+  color: #E6E1D6;
+  font-family: var(--font-body);
+  transition: all 500ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  outline: none;
+  padding: 0.5rem;
+}
+
+.input-magic:focus {
+  border-bottom-color: #C5A059;
+  box-shadow: 0 4px 6px -4px rgba(197, 160, 89, 0.4);
+}
