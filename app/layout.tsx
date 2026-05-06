@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Lora, Lato } from "next/font/google";
 import "./globals.css";
+import EasterEgg from "@/components/EasterEgg";
 
 const cormorant = Cormorant_Garamond({
   weight: ["400", "600", "700"],
@@ -35,7 +36,10 @@ export default function RootLayout({
       lang="fr"
       className={`${cormorant.variable} ${lora.variable} ${lato.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col relative overflow-x-hidden">{children}</body>
+      <body className="min-h-full flex flex-col relative overflow-x-hidden">
+        {children}
+        <EasterEgg />
+      </body>
     </html>
   );
 }
